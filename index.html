@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo giao diện Roaming – Mục lục</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="index" data-nav="">
+<div id="hd"></div>
+<section class="sec"><div class="wrap" style="max-width:900px">
+ <span class="tag">Bản demo đề xuất · 18/12/2026</span>
+ <h1 style="font-size:34px;margin:12px 0 8px">Demo giao diện bổ sung cho cụm /vx/roaming</h1>
+ <p style="color:var(--mute)">Giữ nguyên giao diện roaming hiện tại, chỉ bổ sung các khối cần cho SEO và trải nghiệm: breadcrumb, H1, tìm kiếm gõ tự do, khối blog trên trang danh mục và trang sản phẩm, trang tin tức riêng. Mỗi điểm bổ sung có <span class="pin" data-id="C-04"></span> ghim tím, mã ghim trùng với cột "Ghim demo" trong file đánh giá.</p>
+ <table class="t" style="margin-top:24px">
+  <tr><th>#</th><th>Loại trang</th><th>URL đại diện (hiện tại / đề xuất)</th><th></th></tr>
+  <tr><td>1</td><td>Trang chủ roaming</td><td>/vx/roaming</td><td><a class="btn btn-red" href="trang-chu.html">Xem</a></td></tr>
+  <tr><td>2</td><td>Danh mục sản phẩm (dùng chung cho gói khu vực, toàn cầu)</td><td>/vx/roaming/cac-nuoc</td><td><a class="btn btn-red" href="danh-muc.html">Xem</a></td></tr>
+  <tr><td>3</td><td>Sản phẩm – gói theo quốc gia</td><td>/vx/roaming/mua-goi/trung-quoc</td><td><a class="btn btn-red" href="san-pham.html">Xem</a></td></tr>
+  <tr><td>4</td><td>Kết quả tìm kiếm (chạy thật: thử "sim hàn", "roaming nhật", "tq")</td><td>Mới: /vx/roaming/tim-kiem?q=…</td><td><a class="btn btn-red" href="tim-kiem.html?q=sim+trung+qu%E1%BB%91c">Xem</a></td></tr>
+  <tr><td>5a</td><td>Tin tức – danh mục</td><td>Mới: /vx/roaming/tin-tuc</td><td><a class="btn btn-red" href="tin-tuc.html">Xem</a></td></tr>
+  <tr><td>5b</td><td>Tin tức – bài viết</td><td>Mới: /vx/roaming/tin-tuc/&lt;slug&gt;</td><td><a class="btn btn-red" href="tin-tuc-chi-tiet.html">Xem</a></td></tr>
+ </table>
+ <div class="box" style="margin-top:28px"><h3>Cách xem</h3>
+  <ul style="margin:0;padding-left:20px;font-size:15px"><li>Rê chuột vào ghim tím để đọc ghi chú. Nút góc trái dưới để ẩn/hiện ghi chú.</li>
+  <li>Thêm <code>?pins=0</code> sau đường dẫn để xem bản sạch (dùng khi nhập vào Figma bằng plugin html.to.design).</li>
+  <li>Thu nhỏ trình duyệt dưới 860px để xem bản mobile (thanh đăng ký dính đáy ở trang sản phẩm).</li>
+  <li>Ảnh trong demo là khung giữ chỗ: khi triển khai giữ ảnh hiện tại của Viettel. Chữ trong [ ] là dữ liệu cần lấy từ hệ thống / Viettel xác nhận.</li></ul></div>
+</div></section>
+<div id="ft"></div>
+<script src="assets/app.js"></script>
+</body></html>

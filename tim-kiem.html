@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo 4 – Kết quả tìm kiếm</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="tim-kiem" data-nav="">
+<div id="hd"></div>
+
+<section style="background:linear-gradient(180deg,var(--pink2),#fff);padding-bottom:24px"><div class="wrap">
+ <nav class="bc" aria-label="breadcrumb"><a href="https://vietteltelecom.vn/">Trang chủ</a><span class="sep">›</span><a href="trang-chu.html">Roaming</a><span class="sep">›</span><b>Tìm kiếm</b></nav>
+ <div class="search pinned" style="max-width:720px;margin:24px 0 0">
+  <div class="box"><input id="q" placeholder="Bạn đi đâu? VD: sim Trung Quốc, roaming Nhật…"><button class="btn btn-red">TÌM KIẾM</button></div><div class="sugg"></div>
+ </div><span class="pin" data-id="TK-03"></span>
+ <div class="rs-head" style="margin-top:22px"><h1 style="font-size:26px;font-weight:600" id="rsTitle"></h1><span class="pin" data-id="TK-01"></span><span style="color:var(--mute);font-size:14px" id="rsCount"></span></div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+ <div class="ptabs" id="rsTabs"></div>
+ <div id="rsBest"></div>
+ <div id="rsBody"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <h2 style="font-size:20px;margin-bottom:12px">Các trạng thái của ô tìm kiếm (để dựng frame trong Figma)</h2>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+  <div class="state"><div class="state-label">A. Đang gõ "trung"</div>
+   <div class="search" data-preview="trung"><div class="box"><input><button class="btn btn-red">TÌM</button></div><div class="sugg" style="position:static;box-shadow:none;margin-top:8px"></div></div></div>
+  <div class="state"><div class="state-label">B. Gõ "sim hàn" (có ý định + tên nước)</div>
+   <div class="search" data-preview="sim hàn"><div class="box"><input><button class="btn btn-red">TÌM</button></div><div class="sugg" style="position:static;box-shadow:none;margin-top:8px"></div></div></div>
+  <div class="state pinned"><div class="state-label">C. Không có kết quả <span class="pin" data-id="TK-02"></span></div>
+   <p style="margin:0 0 10px"><b>Chưa tìm thấy kết quả cho "xyz"</b></p>
+   <p style="margin:0 0 10px;color:var(--mute);font-size:14.5px">Thử gõ tên nước (VD: Nhật Bản) hoặc chọn điểm đến phổ biến:</p>
+   <div class="popular" style="margin:0"><a href="san-pham.html">Trung Quốc</a><a href="san-pham.html">Hàn Quốc</a><a href="san-pham.html">Nhật Bản</a><a href="san-pham.html">Thái Lan</a></div>
+   <p style="margin:12px 0 0;font-size:14px">Cần hỗ trợ? Gọi <b>198</b> (miễn phí)</p></div>
+ </div>
+ <p class="hint">So với hiện tại: gõ "sim trung quốc" → chỉ hiện thông báo "Vui lòng chọn một địa danh từ danh sách gợi ý"; gợi ý là ô tick chọn nhiều nước, không có bài viết.</p>
+</div></section>
+
+<div id="ft"></div>
+<script src="assets/app.js"></script>
+<script>
+function pageInit(){
+ const q=new URLSearchParams(location.search).get('q')||'sim trung quốc';
+ document.getElementById('q').value=q;
+ const cs=matchCountries(q),pk=matchPacks(q),ps=matchPosts(q,cs),gs=matchGuides(q);
+ const packs=[...cs.map(c=>({h:`<a class="cc" href="san-pham.html"><img class="flag" src="${FLAG(c.i)}" alt=""><div><b>Roaming ${c.n}</b><div class="pr">Từ <strong>${vnd(c.p)}</strong>/ngày</div></div></a>`})),
+   ...pk.map(p=>({h:`<a class="cc" href="danh-muc.html"><span class="flag" style="display:grid;place-items:center;background:var(--pink)">📦</span><div><b>${p.n}</b><div class="pr">${p.d}</div></div></a>`}))];
+ if(cs.length){packs.push({h:`<a class="cc" href="danh-muc.html"><span class="flag" style="display:grid;place-items:center;background:var(--pink)">🌏</span><div><b>Roaming toàn cầu</b><div class="pr">Có áp dụng tại ${cs[0].n}</div></div></a>`});}
+ const total=packs.length+ps.length+gs.length;
+ document.getElementById('rsTitle').textContent=`Kết quả cho "${q}"`;
+ document.getElementById('rsCount').textContent=`${packs.length} gói cước · ${ps.length} bài viết · ${gs.length} hướng dẫn`;
+ const tabs=[['all','Tất cả',total],['pack','Gói cước',packs.length],['post','Bài viết',ps.length],['guide','Hướng dẫn',gs.length]];
+ const T=document.getElementById('rsTabs');T.innerHTML=tabs.map((t,i)=>`<a href="#" data-t="${t[0]}" class="${i?'':'on'}">${t[1]} (${t[2]})</a>`).join('');
+ const best=document.getElementById('rsBest');
+ if(cs[0]){const c=cs[0];best.innerHTML=`<div class="best pinned" style="margin-bottom:26px"><img class="flag" src="${FLAG(c.i)}" alt=""><div><span class="tag">Khớp nhất</span><h3 style="font-size:20px;margin:6px 0 2px">Roaming ${c.n} – data từ ${vnd(c.p)}/ngày</h3><div style="color:var(--mute);font-size:14.5px">Giữ nguyên số Viettel · Đăng ký trước khi bay</div></div><a class="btn btn-red" href="san-pham.html">Xem gói</a></div>`;}
+ const B=document.getElementById('rsBody');
+ const secPack=packs.length?`<h2 style="font-size:20px;margin:6px 0 14px">Gói cước</h2><div class="cgrid" style="margin-bottom:30px">${packs.map(p=>p.h).join('')}</div>`:'';
+ const secPost=ps.length?`<h2 style="font-size:20px;margin:6px 0 4px">Bài viết</h2><div class="res-list" style="margin-bottom:30px">${ps.map(p=>`<div class="item"><a class="thumb" href="tin-tuc-chi-tiet.html"></a><div><span class="tag">${p.c}</span><h3 style="margin-top:6px"><a href="tin-tuc-chi-tiet.html">${hl(p.t,q)}</a></h3><p>Cập nhật ${p.d} · /vx/roaming/tin-tuc/…</p></div></div>`).join('')}</div>`:'';
+ const secGuide=gs.length?`<h2 style="font-size:20px;margin:6px 0 4px">Hướng dẫn</h2><div class="res-list">${gs.map(g=>`<div class="item"><div><h3><a href="#">🛠️ ${g.t}</a></h3><p>Trang Hướng dẫn sử dụng</p></div></div>`).join('')}</div>`:'';
+ const empty=`<div class="state"><b>Chưa tìm thấy kết quả cho "${q}"</b><p style="color:var(--mute)">Thử gõ tên nước hoặc chọn điểm đến phổ biến.</p></div>`;
+ const show=t=>{B.innerHTML=total?({all:secPack+secPost+secGuide,pack:secPack,post:secPost,guide:secGuide}[t]||empty):empty;best.style.display=(t==='all'||t==='pack')?'':'none';};
+ T.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();T.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');show(a.dataset.t);});
+ show('all');
+}
+</script>
+</body></html>
