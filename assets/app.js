@@ -140,7 +140,7 @@ function footer(){
 function demoBar(cur){
   const pages=[['index.html','Mục lục'],['trang-chu.html','1. Trang chủ'],['san-pham.html','3. Sản phẩm'],['tim-kiem.html?q=sim+trung+qu%E1%BB%91c','4. Tìm kiếm'],['tin-tuc.html','5a. Tin tức'],['tin-tuc-chi-tiet.html','5b. Bài viết']];
   return `<div class="demo-bar"><div class="wrap"><b>DEMO</b>${pages.map(p=>`<a href="${p[0]}" class="${p[0].startsWith(cur)?'on':''}">${p[1]}</a>`).join('')}<span style="margin-left:auto;opacity:.8">Ghim tím = điểm bổ sung (rê chuột để xem)</span></div></div>`;}
-function postCard(p,i){return `<article class="post"><a class="thumb ${THUMB[i%3]}" href="tin-tuc-chi-tiet.html">Ảnh bài viết</a><div class="body"><span class="tag">${p.c}</span><h3><a href="tin-tuc-chi-tiet.html">${p.t}</a></h3><div class="m">Cập nhật ${p.d} · 5 phút đọc</div></div></article>`;}
+function postCard(p,i,noh){return `<article class="post"><a class="thumb ${THUMB[i%3]}" href="tin-tuc-chi-tiet.html">Ảnh bài viết</a><div class="body"><span class="tag">${p.c}</span>${noh?`<div class="pt">`:'<h3>'}<a href="tin-tuc-chi-tiet.html">${p.t}</a>${noh?'</div>':'</h3>'}<div class="m">Cập nhật ${p.d} · 5 phút đọc</div></div></article>`;}
 function countryCard(c,hot){return `<a class="cc" href="san-pham.html"><img class="flag" src="${FLAG(c.i)}" alt="Cờ ${c.n}"><div><b>${c.n}</b><div class="pr">Từ <strong>${vnd(c.p)}</strong>/ngày</div><div class="meta">Data tốc độ cao · Giữ số Viettel</div></div>${hot?'<span class="tag hot">HOT</span>':''}</a>`;}
 
 /* ---------- Ô tìm kiếm có gợi ý ---------- */
@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-posts]').forEach(el=>{
     const key=el.dataset.posts,n=+el.dataset.n||3;
     const list=(key==='all'?POSTS:POSTS.filter(p=>p.k.includes(key))).slice(0,n);
-    el.innerHTML=list.map(postCard).join('');});
+    el.innerHTML=list.map((p,i)=>postCard(p,i,el.hasAttribute('data-noh'))).join('');});
   document.querySelectorAll('[data-countries]').forEach(el=>{
     const all=el.dataset.countries==='all',n=all?COUNTRIES.length:+el.dataset.countries;
     el.innerHTML=COUNTRIES.slice(0,n).map((c,i)=>countryCard(c,i<3).replace('<a class="cc"',`<a class="cc${all&&i>=9?' xtra':''}" data-r="${c.r}"`)).join('');});

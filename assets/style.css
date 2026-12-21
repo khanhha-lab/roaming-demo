@@ -302,3 +302,6 @@ body.nopins .h-toggle,body.nopins .houtline{display:none!important}
 .demo-switch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:0 0 10px;padding:8px 12px;background:#f5f0ff;border-radius:12px}
 body.nopins .demo-switch{display:none}
 .t.gt th:first-child{background:var(--card)}
+
+.bhead .hx-sec{font-size:30px;font-weight:600;margin:0}
+.post .pt{font-size:16.5px;font-weight:600;line-height:1.25}.post .pt a:hover{color:var(--red)}
