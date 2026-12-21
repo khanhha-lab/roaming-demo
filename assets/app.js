@@ -125,7 +125,7 @@ const NOTES = {
 };
 
 /* Mega menu "Mua gói": giữ đúng cấu trúc menu hiện tại trên vietteltelecom.vn/vx/roaming (3 tab, cùng danh sách mục) */
-const MENU_KV=[['Đông Dương','🌏'],['Đông Nam Á','🌏'],['Châu Âu','🇪🇺']];
+const MENU_KV=[['Đông Dương','🌏'],['Đông Nam Á','🌏'],['Châu Âu','🌍']];
 const MENU_TC=['Roaming toàn cầu','Roaming không giới hạn','Roaming tiết kiệm','Combo (Data, Thoại, SMS)','Thoại, SMS'];
 function megaBuy(){
   const it=(href,ic,t)=>`<a href="${href}">${ic}<span>${t}</span></a>`;
