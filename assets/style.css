@@ -305,3 +305,20 @@ body.nopins .demo-switch{display:none}
 
 .bhead .hx-sec{font-size:30px;font-weight:600;margin:0}
 .post .pt{font-size:16.5px;font-weight:600;line-height:1.25}.post .pt a:hover{color:var(--red)}
+
+/* Mega menu Mua gói (giống menu hiện tại) */
+.hd .bar{position:relative}
+.nav-dd{position:static}
+.mega{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:24px;box-shadow:0 16px 48px rgba(0,0,0,.14);padding:26px 30px;display:none;grid-template-columns:170px 1fr;gap:0;z-index:60;font-weight:400}
+.mega:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav-dd:hover .mega,.nav-dd:focus-within .mega{display:grid}
+.mg-tabs{display:flex;flex-direction:column;gap:8px;padding-right:30px;border-right:1px solid var(--line)}
+.mg-tabs button{border:0;background:transparent;text-align:left;font:inherit;font-size:15px;font-weight:500;padding:11px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.mg-tabs button.on{background:var(--pink)}
+.mg-body{padding-left:36px;display:flex;flex-direction:column}
+.mg-p{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 24px}.mg-p[hidden]{display:none}
+.mg-p a{display:flex;align-items:center;gap:10px;font-size:15px;white-space:nowrap;overflow:hidden}.mg-p a span{overflow:hidden;text-overflow:ellipsis}
+.mg-p a:hover{color:var(--red)}.mg-p .flag{width:18px;height:18px}
+.mg-ic{font-style:normal;width:18px;text-align:center;flex:none}
+.mg-all{margin-top:22px;color:var(--red);font-weight:600;font-size:14.5px;align-self:flex-start}
+.mega .pin{position:absolute;right:14px;top:12px}

@@ -84,6 +84,7 @@ function hl(text,q){const ws=norm(q).split(' ').filter(w=>w.length>1);let out=te
 const NOTES = {
   'C-01':'Menu sáng đúng mục đang xem. Hiện tại trang gói Trung Quốc vẫn sáng "Trang chủ".',
   'C-02':'Menu, thẻ nước, footer dùng thẻ <a href> thật (hiện cả trang chỉ có 2 link, còn lại là onClick): mở được tab mới, Back đúng, Google đi được tới trang gói. Menu "Mua gói" trỏ về /vx/roaming#goi-cuoc.',
+  'C-09':'Menu "Mua gói" GIỮ NGUYÊN mega menu đang có (tab Quốc gia 14 nước / Khu vực 3 gói / Toàn cầu 5 gói, đúng thứ tự hiện tại). Chỉ đổi: mỗi mục là <a href> thật tới trang gói /mua-goi/{slug} (hiện đang onClick) + thêm link "Xem tất cả gói cước" về khối gói trên trang chủ (thay trang /cac-nuoc đã bỏ). Mở được bằng rê chuột, bấm và phím Tab.',
   'C-04':'Breadcrumb hiển thị dưới header, trên H1 + schema BreadcrumbList. Mục đầu "Trang chủ" trỏ về https://vietteltelecom.vn/ để nhận sức mạnh domain gốc.',
   'C-08':'Footer bổ sung cột Tin tức/Cẩm nang + link về trang chủ Viettel Telecom.',
   'TC-01':'Ô tìm kiếm gõ tự do: hiểu "sim/roaming/data + tên nước", không dấu, viết tắt (tq, hk). Gợi ý chia nhóm Gói cước / Bài viết / Hướng dẫn; Enter → trang kết quả.',
@@ -123,11 +124,24 @@ const NOTES = {
   'TT-09':'Bài liên quan cùng nước/chủ đề + CTA cuối bài.',
 };
 
+/* Mega menu "Mua gói": giữ đúng cấu trúc menu hiện tại trên vietteltelecom.vn/vx/roaming (3 tab, cùng danh sách mục) */
+const MENU_KV=[['Đông Dương','🌏'],['Đông Nam Á','🌏'],['Châu Âu','🇪🇺']];
+const MENU_TC=['Roaming toàn cầu','Roaming không giới hạn','Roaming tiết kiệm','Combo (Data, Thoại, SMS)','Thoại, SMS'];
+function megaBuy(){
+  const it=(href,ic,t)=>`<a href="${href}">${ic}<span>${t}</span></a>`;
+  return `<div class="mega" role="menu">
+   <div class="mg-tabs"><button type="button" class="on" data-m="qg">Quốc gia</button><button type="button" data-m="kv">Khu vực</button><button type="button" data-m="tc">Toàn cầu</button></div>
+   <div class="mg-body">
+    <div class="mg-p" data-m="qg">${COUNTRIES.map(c=>it('san-pham.html',`<img class="flag" src="${FLAG(c.i)}" alt="">`,c.i==='ae'?'Các Tiểu vương quốc Ả Rập Thống nhất':c.n)).join('')}</div>
+    <div class="mg-p" data-m="kv" hidden>${MENU_KV.map(k=>it('san-pham.html',`<i class="mg-ic">${k[1]}</i>`,k[0])).join('')}</div>
+    <div class="mg-p" data-m="tc" hidden>${MENU_TC.map(k=>it('san-pham.html','<i class="mg-ic">🌐</i>',k)).join('')}</div>
+    <a class="mg-all" href="trang-chu.html#goi-cuoc">Xem tất cả gói cước →</a>
+   </div><span class="pin" data-id="C-09"></span></div>`;}
 function header(active){
   const nav=[['Trang chủ','trang-chu.html','home'],['Mua gói','trang-chu.html#goi-cuoc','buy'],['Hướng dẫn','#','guide'],['Tin tức','tin-tuc.html','news']];
   return `<header class="hd"><div class="wrap"><div class="bar">
    <a class="logo" href="trang-chu.html">viettel<span>ROAMING</span></a>
-   <nav class="nav">${nav.map(n=>`<a href="${n[1]}" class="${n[2]===active?'on':''}">${n[0]}${n[2]==='buy'||n[2]==='guide'?' ▾':''}</a>`).join('')}<span class="pin" data-id="C-01"></span><span class="pin" data-id="C-02"></span></nav>
+   <nav class="nav">${nav.map(n=>n[2]==='buy'?`<div class="nav-dd"><a href="${n[1]}" class="${n[2]===active?'on':''}" aria-haspopup="true">${n[0]} ▾</a>${megaBuy()}</div>`:`<a href="${n[1]}" class="${n[2]===active?'on':''}">${n[0]}${n[2]==='guide'?' ▾':''}</a>`).join('')}<span class="pin" data-id="C-01"></span><span class="pin" data-id="C-02"></span></nav>
    <div class="right"><a class="ico" href="tim-kiem.html" title="Tìm kiếm">🔍</a><a class="btn btn-red" href="#">ĐĂNG NHẬP</a><a class="ico burger" href="#">☰</a></div>
   </div></div></header>`;}
 function footer(){
@@ -269,6 +283,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const t=document.createElement('button');t.className='pin-toggle';
   const lab=()=>t.textContent=b.classList.contains('nopins')?'Hiện ghi chú demo':'Ẩn ghi chú demo';lab();
   t.onclick=()=>{b.classList.toggle('nopins');lab()};document.body.appendChild(t);
+  document.querySelectorAll('.mega').forEach(m=>m.querySelectorAll('.mg-tabs button').forEach(b=>{const go=()=>{m.querySelectorAll('.mg-tabs button').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.mg-p').forEach(p=>p.hidden=p.dataset.m!==b.dataset.m);};b.addEventListener('click',go);b.addEventListener('mouseenter',go);}));
   if(typeof pageInit==='function')pageInit();
   headingLayer();
 });
