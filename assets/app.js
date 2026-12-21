@@ -283,6 +283,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   const t=document.createElement('button');t.className='pin-toggle';
   const lab=()=>t.textContent=b.classList.contains('nopins')?'Hiện ghi chú demo':'Ẩn ghi chú demo';lab();
   t.onclick=()=>{b.classList.toggle('nopins');lab()};document.body.appendChild(t);
+  document.querySelectorAll('.nav-dd').forEach(dd=>{let t;const open=()=>{clearTimeout(t);dd.classList.add('open')},close=()=>{t=setTimeout(()=>dd.classList.remove('open'),350)};
+    dd.addEventListener('mouseenter',open);dd.addEventListener('mouseleave',close);
+    dd.addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');dd.querySelector('a').focus()}});
+    document.addEventListener('click',e=>{if(!dd.contains(e.target))dd.classList.remove('open')});});
   document.querySelectorAll('.mega').forEach(m=>m.querySelectorAll('.mg-tabs button').forEach(b=>{const go=()=>{m.querySelectorAll('.mg-tabs button').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.mg-p').forEach(p=>p.hidden=p.dataset.m!==b.dataset.m);};b.addEventListener('click',go);b.addEventListener('mouseenter',go);}));
   if(typeof pageInit==='function')pageInit();
   headingLayer();
