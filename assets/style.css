@@ -262,3 +262,19 @@ body.nopins .h-toggle,body.nopins .houtline{display:none!important}
 .houtline ol{list-style:none;padding:0;margin:8px 0}.houtline li{padding:4px 0;border-bottom:1px dashed var(--line)}
 .houtline li.l2{padding-left:16px}.houtline li.l3{padding-left:34px}
 @media (max-width:860px){.why{grid-template-columns:1fr 1fr}.h-toggle{left:auto;right:16px}body.has-sticky .h-toggle{bottom:84px}}
+
+/* Khối bài viết trong trang sản phẩm */
+.pb-meta{font-size:13.5px;color:var(--mute);margin-bottom:14px}
+.pb-body{position:relative;max-height:420px;overflow:hidden;font-size:16px;line-height:1.7}
+.pb-body:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.pblog.open .pb-body{max-height:none}.pblog.open .pb-body:after{display:none}
+.pb-body h3{font-size:19px;font-weight:700;margin:26px 0 10px}
+.pb-body p{margin:0 0 14px}.pb-body ul,.pb-body ol{margin:0 0 16px;padding-left:22px}.pb-body li{margin-bottom:6px}
+.pb-body ul li::marker{color:var(--red)}
+.pb-body a{color:var(--red);text-decoration:underline}
+.pb-body figure{margin:18px 0}.pb-body figure img{width:100%;max-width:460px;height:auto;border-radius:14px}
+.pb-body figure.sm img{width:141px}
+.pb-body figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;font-style:italic}
+.pb-body .tbl{overflow-x:auto;margin:0 0 16px}.pb-body .tbl table{min-width:560px}
+.pb-body blockquote{margin:0 0 16px;padding:12px 16px;background:var(--pink2);border-left:4px solid var(--red);border-radius:8px}
+.pb-more{text-align:center;margin-top:10px}

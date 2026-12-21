@@ -109,6 +109,7 @@ const NOTES = {
   'SP-10':'Khối blog "Kinh nghiệm dùng mạng ở Trung Quốc": lấy bài có gắn nước Trung Quốc.',
   'SP-11':'Gói liên quan: nước hay đi kèm (Hồng Kông, Đài Loan) + gói khu vực/toàn cầu có Trung Quốc.',
   'SP-14':'Chip từ khóa hot theo nước (sinh từ khuôn: SIM {nước}, mua SIM {nước} ở đâu, đăng ký roaming {nước}…). Cách chạy giống TC-08.',
+  'SP-15':'Khối bài viết SEO ngay trong trang sản phẩm (mỗi nước 1 bài riêng, tránh trùng nội dung 170 trang). Mặc định hiện ~400px đầu + nút Xem thêm; toàn bộ bài vẫn nằm sẵn trong HTML (chỉ ẩn bằng CSS) để Google đọc đủ. Bài dùng H2 cho tiêu đề khối, H3 cho các mục; có ảnh + alt, bullet, bảng, danh sách bước, link nội bộ.',
   'SP-13':'Schema Product + Offer (giá, tiền tệ VND).',
   'TK-01':'Trang kết quả /vx/roaming/tim-kiem?q=… (noindex, follow): khớp nhất lên đầu, sau đó tab Gói cước / Bài viết / Hướng dẫn, có đếm số kết quả.',
   'TK-02':'Khi không có kết quả: nói rõ, gợi ý nước phổ biến + hotline, không chỉ báo lỗi.',
@@ -188,6 +189,10 @@ function bindFaq(sec){
   run('');
 }
 
+/* ---------- Khối bài viết thu gọn + Xem thêm ---------- */
+function bindMore(sec){const b=sec.querySelector('.pb-more button');
+  b.addEventListener('click',()=>{const o=sec.classList.toggle('open');b.textContent=o?'Thu gọn ▴':'Xem thêm ▾';if(!o)sec.scrollIntoView({block:'start'});});}
+
 /* ---------- Lớp ghi chú heading: nhãn H1/H2/H3 + dàn heading của trang ---------- */
 function headingLayer(){
   const skip=el=>el.closest('.demo-bar,.sugg,.hd,.state');
@@ -222,6 +227,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const n=+el.dataset.countries;el.innerHTML=COUNTRIES.slice(0,n).map((c,i)=>countryCard(c,i<3)).join('');});
   document.querySelectorAll('.search').forEach(bindSearch);
   document.querySelectorAll('[data-faq]').forEach(bindFaq);
+  document.querySelectorAll('[data-more]').forEach(bindMore);
   /* blog tabs theo nước */
   document.querySelectorAll('[data-blogtabs]').forEach(w=>{
     w.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
