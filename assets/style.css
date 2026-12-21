@@ -278,3 +278,10 @@ body.nopins .h-toggle,body.nopins .houtline{display:none!important}
 .pb-body .tbl{overflow-x:auto;margin:0 0 16px}.pb-body .tbl table{min-width:560px}
 .pb-body blockquote{margin:0 0 16px;padding:12px 16px;background:var(--pink2);border-left:4px solid var(--red);border-radius:8px}
 .pb-more{text-align:center;margin-top:10px}
+
+/* 21/12: khối gói cước trên trang chủ (thay trang danh mục) */
+.tabs button{border:0;background:transparent;font:inherit;font-weight:500;font-size:15px;padding:8px 22px;border-radius:999px;cursor:pointer;color:inherit}
+.tabs button.on{background:var(--red);color:#fff}
+.h-tab{font-size:20px;font-weight:600;margin:0 0 14px;text-align:left}
+.clist .cc.xtra{display:none}.clist.open .cc.xtra,.clist.filtered .cc.xtra{display:flex}
+.clist .cc[hidden]{display:none!important}

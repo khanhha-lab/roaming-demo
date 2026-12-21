@@ -43,8 +43,8 @@ function pageInit(){
  document.getElementById('q').value=q;
  const cs=matchCountries(q),pk=matchPacks(q),ps=matchPosts(q,cs),gs=matchGuides(q);
  const packs=[...cs.map(c=>({h:`<a class="cc" href="san-pham.html"><img class="flag" src="${FLAG(c.i)}" alt=""><div><b>Roaming ${c.n}</b><div class="pr">Từ <strong>${vnd(c.p)}</strong>/ngày</div></div></a>`})),
-   ...pk.map(p=>({h:`<a class="cc" href="danh-muc.html"><span class="flag" style="display:grid;place-items:center;background:var(--pink)">📦</span><div><b>${p.n}</b><div class="pr">${p.d}</div></div></a>`}))];
- if(cs.length){packs.push({h:`<a class="cc" href="danh-muc.html"><span class="flag" style="display:grid;place-items:center;background:var(--pink)">🌏</span><div><b>Roaming toàn cầu</b><div class="pr">Có áp dụng tại ${cs[0].n}</div></div></a>`});}
+   ...pk.map(p=>({h:`<a class="cc" href="san-pham.html"><span class="flag" style="display:grid;place-items:center;background:var(--pink)">📦</span><div><b>${p.n}</b><div class="pr">${p.d}</div></div></a>`}))];
+ if(cs.length){packs.push({h:`<a class="cc" href="san-pham.html"><span class="flag" style="display:grid;place-items:center;background:var(--pink)">🌏</span><div><b>Roaming toàn cầu</b><div class="pr">Có áp dụng tại ${cs[0].n}</div></div></a>`});}
  const total=packs.length+ps.length+gs.length;
  document.getElementById('rsTitle').textContent=`Kết quả cho "${q}"`;
  document.getElementById('rsCount').textContent=`${packs.length} gói cước · ${ps.length} bài viết · ${gs.length} hướng dẫn`;

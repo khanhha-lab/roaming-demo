@@ -17,11 +17,13 @@ const COUNTRIES = [
   {n:'UAE',s:'cac-tieu-vuong-quoc-a-rap-thong-nhat-uae',i:'ae',p:50000,r:'Trung Đông',a:['uae','dubai','a rap']},
   {n:'Nga',s:'nga',i:'ru',p:50000,r:'Châu Âu',a:['nga','russia','moscow']},
 ];
-const REGION_PACKS = [
-  {n:'Gói Đông Nam Á',s:'dong-nam-a',d:'Dùng chung cho các nước ASEAN',a:['dong nam a','asean']},
-  {n:'Gói Đông Dương',s:'dong-duong',d:'Lào · Campuchia',a:['dong duong']},
-  {n:'Gói Châu Âu',s:'chau-au',d:'Đi nhiều nước châu Âu',a:['chau au','europe']},
-  {n:'Roaming toàn cầu',s:'roaming-toan-cau',d:'98 quốc gia/vùng lãnh thổ',a:['toan cau','nhieu nuoc','global']},
+const REGION_PACKS = [ /* t: kv = khu vực, tc = toàn cầu */
+  {n:'Gói Đông Nam Á',t:'kv',s:'dong-nam-a',d:'9 nước ASEAN · từ 100.000đ',a:['dong nam a','asean']},
+  {n:'Gói Đông Dương',t:'kv',s:'dong-duong',d:'Lào · Campuchia · 25.000đ/ngày',a:['dong duong']},
+  {n:'Gói Châu Âu',t:'kv',s:'chau-au',d:'43 nước · 5GB/15 ngày',a:['chau au','europe']},
+  {n:'Roaming toàn cầu',t:'tc',s:'roaming-toan-cau',d:'176 nước · 1GB/3 ngày',a:['toan cau','nhieu nuoc','global']},
+  {n:'Roaming không giới hạn',t:'tc',s:'roaming-khong-gioi-han',d:'[mô tả gói]',a:['khong gioi han']},
+  {n:'Combo Data, Thoại, SMS',t:'tc',s:'combo',d:'[mô tả gói]',a:['combo','thoai','sms']},
 ];
 /* Tiêu đề bài viết THẬT đang có trên vietteltelecom.vn (đường dẫn mới đề xuất: /vx/roaming/tin-tuc/<slug>) */
 const POSTS = [
@@ -81,7 +83,7 @@ function hl(text,q){const ws=norm(q).split(' ').filter(w=>w.length>1);let out=te
 /* ---------- Ghi chú ghim (mã khớp cột "Ghim demo" trong Sheet) ---------- */
 const NOTES = {
   'C-01':'Menu sáng đúng mục đang xem. Hiện tại trang gói Trung Quốc vẫn sáng "Trang chủ".',
-  'C-02':'Menu, thẻ nước, footer dùng thẻ <a href> thật (hiện cả trang chỉ có 2 link, còn lại là onClick) để Google đi được tới các trang gói.',
+  'C-02':'Menu, thẻ nước, footer dùng thẻ <a href> thật (hiện cả trang chỉ có 2 link, còn lại là onClick): mở được tab mới, Back đúng, Google đi được tới trang gói. Menu "Mua gói" trỏ về /vx/roaming#goi-cuoc.',
   'C-04':'Breadcrumb hiển thị dưới header, trên H1 + schema BreadcrumbList. Mục đầu "Trang chủ" trỏ về https://vietteltelecom.vn/ để nhận sức mạnh domain gốc.',
   'C-08':'Footer bổ sung cột Tin tức/Cẩm nang + link về trang chủ Viettel Telecom.',
   'TC-01':'Ô tìm kiếm gõ tự do: hiểu "sim/roaming/data + tên nước", không dấu, viết tắt (tq, hk). Gợi ý chia nhóm Gói cước / Bài viết / Hướng dẫn; Enter → trang kết quả.',
@@ -89,16 +91,11 @@ const NOTES = {
   'TC-08':'Mục hỏi đáp có ô tìm câu hỏi + chip "Từ khóa hot". Chip lấy theo các từ khóa được tìm nhiều nhất trong bộ từ khóa roaming (chuyển vùng dữ liệu là gì, chuyển vùng quốc tế Viettel, roaming là gì, phí, đăng ký khi đang ở nước ngoài…), rà lại mỗi quý. Bấm chip → lọc + mở câu khớp; không khớp → gợi ý tìm toàn trang + hotline 198. Mọi câu hỏi vẫn nằm sẵn trong HTML (nút Xem thêm chỉ ẩn bằng CSS) để Google và schema FAQPage đọc đủ.',
   'TC-04':'Khối blog "Cẩm nang roaming": lọc theo nước phổ biến, 6 bài mới nhất, link sang /vx/roaming/tin-tuc. Giữ khách trong giao diện roaming + đẩy link nội bộ cho bài.',
   'TC-05':'FAQ mở 5–6 câu ngay trên trang (hiện chỉ 2 câu + Xem tất cả). Có thể gắn FAQPage schema, hỗ trợ GEO.',
-  'TC-07':'"Xem tất cả" là link thật tới /vx/roaming/cac-nuoc.',
-  'DM-01':'H1: "Gói cước Roaming Viettel theo quốc gia, khu vực và toàn cầu" (đúng tab Quy định heading). Mỗi tab có H2 riêng.',
-  'DM-08':'FAQ cấp danh mục (không lặp FAQ trang chủ). Câu hỏi là thẻ H3.',
-  'DM-09':'Chip từ khóa hot riêng của trang danh mục (gói cước, khu vực, nhiều nước, quá cảnh, giá). Cách chạy giống TC-08.',
-  'DM-03':'Tab Quốc gia / Khu vực / Toàn cầu là link tới URL riêng (VD /mua-goi/dong-nam-a) thay vì đổi nội dung bằng JS trên cùng 1 URL.',
-  'DM-04':'Lọc theo châu lục + sắp xếp theo giá; thẻ nước thêm 1 dòng điểm nổi bật + nhãn HOT.',
-  'DM-05':'Đoạn mô tả ngắn (2–3 câu) cho SEO đặt dưới danh sách, không đẩy danh sách xuống.',
-  'DM-06':'Khối blog "Cẩm nang theo khu vực" dưới danh sách gói (đổi theo tab/khu vực đang xem).',
-  'DM-07':'Thay nút "Xem thêm" tải bằng JS bằng phân trang/danh sách A–Z có link, để Google thấy đủ 170 nước.',
-  'SP-02':'Breadcrumb: Trang chủ › Roaming › Mua gói › Trung Quốc.',
+  'TC-07':'Nút Xem thêm chỉ MỞ phần đã có sẵn trong HTML (đủ 170 nước), không gọi JS tải thêm – Google đọc được hết danh sách. Mặc định hiện 9 nước HOT.',
+  'TC-09':'Chốt 21/12: BỎ trang danh mục /vx/roaming/cac-nuoc. Toàn bộ danh sách gói (quốc gia, khu vực, toàn cầu) nằm ở khối này (#goi-cuoc). 301 /cac-nuoc, /cac-nuoc?tab=2, ?tab=3 và /mua-goi (không slug) về /vx/roaming#goi-cuoc. Menu "Mua gói" trỏ về đây. Lý do: /cac-nuoc không lên TOP từ khóa nào và sẽ tranh từ "gói cước roaming/chuyển vùng quốc tế viettel" với chính trang chủ.',
+  'TC-10':'Tab Quốc gia / Khu vực / Toàn cầu đổi nội dung ngay trên trang (cả 3 nhóm có sẵn trong HTML, tab chỉ ẩn/hiện). Mỗi nhóm có 1 H3. Thẻ nước/gói là <a href> tới trang gói /mua-goi/{slug}.',
+  'TC-11':'Lọc theo châu lục + sắp xếp (chuyển từ trang danh mục cũ sang). Thẻ nước: cờ + tên + giá + 1 dòng điểm nổi bật + nhãn HOT; tên nước là chữ thường trong link, không dùng heading.',
+  'SP-02':'Breadcrumb: Trang chủ › Roaming › Trung Quốc (bỏ cấp "Mua gói" vì trang danh mục /cac-nuoc đã bỏ). URL giữ nguyên /vx/roaming/mua-goi/{nước}.',
   'SP-03':'H1 theo khuôn chung 170 nước: "Gói cước Roaming {Nước} Viettel". Giá đặt ở dòng ngay dưới H1 và trong title/meta (tab Quy định heading).',
   'SP-04':'Ô không chọn được: viền nét đứt, chữ đủ tương phản, rê chuột/chạm hiện lý do ("Chưa có gói 5 ngày tại Trung Quốc").',
   'SP-05':'Mobile: thanh dính đáy màn hình luôn hiện giá + nút Đăng ký (hiện giá và nút nằm dưới màn hình đầu).',
@@ -126,7 +123,7 @@ const NOTES = {
 };
 
 function header(active){
-  const nav=[['Trang chủ','trang-chu.html','home'],['Mua gói','danh-muc.html','buy'],['Hướng dẫn','#','guide'],['Tin tức','tin-tuc.html','news']];
+  const nav=[['Trang chủ','trang-chu.html','home'],['Mua gói','trang-chu.html#goi-cuoc','buy'],['Hướng dẫn','#','guide'],['Tin tức','tin-tuc.html','news']];
   return `<header class="hd"><div class="wrap"><div class="bar">
    <a class="logo" href="trang-chu.html">viettel<span>ROAMING</span></a>
    <nav class="nav">${nav.map(n=>`<a href="${n[1]}" class="${n[2]===active?'on':''}">${n[0]}${n[2]==='buy'||n[2]==='guide'?' ▾':''}</a>`).join('')}<span class="pin" data-id="C-01"></span><span class="pin" data-id="C-02"></span></nav>
@@ -140,7 +137,7 @@ function footer(){
    <div><div class="fh" data-nh="Cột footer: div">Tin tức & cẩm nang <span class="pin" data-id="C-08"></span></div><a href="tin-tuc.html">Kinh nghiệm theo nước</a><a href="tin-tuc.html">SIM du lịch</a><a href="tin-tuc.html">Hỏi đáp roaming</a></div>
   </div><div class="copy">© Viettel Telecom 2015. All rights reserved · Bản demo giao diện đề xuất – không phải trang chính thức</div></div></footer>`;}
 function demoBar(cur){
-  const pages=[['index.html','Mục lục'],['trang-chu.html','1. Trang chủ'],['danh-muc.html','2. DMSP'],['san-pham.html','3. Sản phẩm'],['tim-kiem.html?q=sim+trung+qu%E1%BB%91c','4. Tìm kiếm'],['tin-tuc.html','5a. Tin tức'],['tin-tuc-chi-tiet.html','5b. Bài viết']];
+  const pages=[['index.html','Mục lục'],['trang-chu.html','1. Trang chủ'],['san-pham.html','3. Sản phẩm'],['tim-kiem.html?q=sim+trung+qu%E1%BB%91c','4. Tìm kiếm'],['tin-tuc.html','5a. Tin tức'],['tin-tuc-chi-tiet.html','5b. Bài viết']];
   return `<div class="demo-bar"><div class="wrap"><b>DEMO</b>${pages.map(p=>`<a href="${p[0]}" class="${p[0].startsWith(cur)?'on':''}">${p[1]}</a>`).join('')}<span style="margin-left:auto;opacity:.8">Ghim tím = điểm bổ sung (rê chuột để xem)</span></div></div>`;}
 function postCard(p,i){return `<article class="post"><a class="thumb ${THUMB[i%3]}" href="tin-tuc-chi-tiet.html">Ảnh bài viết</a><div class="body"><span class="tag">${p.c}</span><h3><a href="tin-tuc-chi-tiet.html">${p.t}</a></h3><div class="m">Cập nhật ${p.d} · 5 phút đọc</div></div></article>`;}
 function countryCard(c,hot){return `<a class="cc" href="san-pham.html"><img class="flag" src="${FLAG(c.i)}" alt="Cờ ${c.n}"><div><b>${c.n}</b><div class="pr">Từ <strong>${vnd(c.p)}</strong>/ngày</div><div class="meta">Data tốc độ cao · Giữ số Viettel</div></div>${hot?'<span class="tag hot">HOT</span>':''}</a>`;}
@@ -152,7 +149,7 @@ function bindSearch(root){
   const render=()=>{const q=inp.value;if(!q.trim()){box.classList.remove('show');return}
     const cs=matchCountries(q),ps=matchPosts(q,cs).slice(0,3),gs=matchGuides(q).slice(0,2),pk=matchPacks(q);
     let h='';
-    if(cs.length||pk.length)h+='<div class="sh">Gói cước</div>'+cs.map(c=>`<a href="san-pham.html"><img class="flag" src="${FLAG(c.i)}" alt="">Roaming ${c.n}<small>từ ${vnd(c.p)}</small></a>`).join('')+pk.map(p=>`<a href="danh-muc.html">📦 ${p.n}<small>${p.d}</small></a>`).join('');
+    if(cs.length||pk.length)h+='<div class="sh">Gói cước</div>'+cs.map(c=>`<a href="san-pham.html"><img class="flag" src="${FLAG(c.i)}" alt="">Roaming ${c.n}<small>từ ${vnd(c.p)}</small></a>`).join('')+pk.map(p=>`<a href="san-pham.html">📦 ${p.n}<small>${p.d}</small></a>`).join('');
     if(ps.length)h+='<div class="sh">Bài viết</div>'+ps.map(p=>`<a href="tin-tuc-chi-tiet.html">📄 ${p.t}</a>`).join('');
     if(gs.length)h+='<div class="fh" data-nh="Cột footer: div">Hướng dẫn</div>'+gs.map(g=>`<a href="#">🛠️ ${g.t}</a>`).join('');
     if(!h)h='<div class="sh">Không thấy gợi ý</div><a href="#">Nhấn Enter để tìm trong toàn bộ gói cước và bài viết</a>';
@@ -224,7 +221,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     const list=(key==='all'?POSTS:POSTS.filter(p=>p.k.includes(key))).slice(0,n);
     el.innerHTML=list.map(postCard).join('');});
   document.querySelectorAll('[data-countries]').forEach(el=>{
-    const n=+el.dataset.countries;el.innerHTML=COUNTRIES.slice(0,n).map((c,i)=>countryCard(c,i<3)).join('');});
+    const all=el.dataset.countries==='all',n=all?COUNTRIES.length:+el.dataset.countries;
+    el.innerHTML=COUNTRIES.slice(0,n).map((c,i)=>countryCard(c,i<3).replace('<a class="cc"',`<a class="cc${all&&i>=9?' xtra':''}" data-r="${c.r}"`)).join('');});
+  document.querySelectorAll('[data-packs]').forEach(el=>{el.innerHTML=REGION_PACKS.filter(p=>p.t===el.dataset.packs).map(p=>`<a class="cc" href="san-pham.html"><span class="flag" style="display:grid;place-items:center;background:var(--pink)">${p.t==='kv'?'🗺️':'🌏'}</span><div><b>${p.n}</b><div class="pr">${p.d}</div></div></a>`).join('');});
+  document.querySelectorAll('[data-ptabs]').forEach(tb=>{const root=tb.parentElement;tb.querySelectorAll('button').forEach(bt=>bt.addEventListener('click',()=>{
+    tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===bt));root.querySelectorAll('.tpanel').forEach(p=>p.hidden=p.dataset.p!==bt.dataset.t);}));});
+  document.querySelectorAll('[data-cmore]').forEach(bt=>bt.addEventListener('click',()=>{const g=bt.closest('.tpanel').querySelector('.clist');const o=g.classList.toggle('open');bt.textContent=o?'THU GỌN ▴':'XEM THÊM 170+ QUỐC GIA ▾';}));
+  document.querySelectorAll('[data-region]').forEach(w=>w.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+    w.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===ch));const g=w.closest('.tpanel').querySelector('.clist');const r=ch.dataset.r;
+    g.classList.toggle('filtered',r!=='all');g.querySelectorAll('.cc').forEach(c=>c.hidden=r!=='all'&&c.dataset.r!==r);})));
   document.querySelectorAll('.search').forEach(bindSearch);
   document.querySelectorAll('[data-faq]').forEach(bindFaq);
   document.querySelectorAll('[data-more]').forEach(bindMore);
