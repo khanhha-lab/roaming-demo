@@ -119,7 +119,7 @@ const NOTES = {
   'TT-06':'Bài viết: breadcrumb + H1 + tác giả + ngày cập nhật (E-E-A-T) + schema Article.',
   'TT-07':'Mục lục tự sinh từ H2.',
   'TT-08':'Hộp gói cước chèn giữa bài, tự đổi theo nước của bài (bài Trung Quốc → gói Trung Quốc).',
-  'TT-11':'Bảng gói cước TỰ SINH bằng code, không gõ tay trong bài: bài chỉ chứa 1 mã nhúng (VD [bang-goi-roaming nuoc="trung-quoc"]), hệ thống lấy gói đang bán từ bảng giá gói cước (1 nguồn duy nhất – demo: assets/goi-cuoc.js) → lọc gói dùng được tại nước của bài → xếp gói riêng của nước lên đầu, rồi theo giá. Đổi giá / thêm gói / ngừng gói ở nguồn → mọi bài tự cập nhật, ngày cập nhật dưới bảng tự đổi. Bản thật phải render phía máy chủ (bảng có sẵn trong HTML) để Google đọc được. Nút Đăng ký mở sẵn tin nhắn "<mã> gửi 191" trên điện thoại.',
+  'TT-11':'Bảng gói cước TỰ SINH bằng code, không gõ tay trong bài: bài chỉ chứa 1 mã nhúng (VD [bang-goi-roaming nuoc="trung-quoc"]), hệ thống lấy gói đang bán từ bảng giá gói cước (1 nguồn duy nhất – demo: assets/goi-cuoc.js) → lọc gói dùng được tại nước của bài (bài Trung Quốc chỉ hiện gói dùng được ở Trung Quốc, không lẫn gói riêng nước khác) → xếp gói riêng của nước lên đầu, rồi theo giá. Đổi giá / thêm gói / ngừng gói ở nguồn → mọi bài tự cập nhật, ngày cập nhật dưới bảng tự đổi. Bản thật phải render phía máy chủ (bảng có sẵn trong HTML) để Google đọc được. Nút Đăng ký mở sẵn tin nhắn "<mã> gửi 191" trên điện thoại.',
   'TT-09':'Bài liên quan cùng nước/chủ đề + CTA cuối bài.',
 };
 
@@ -254,8 +254,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-faq]').forEach(bindFaq);
   document.querySelectorAll('[data-more]').forEach(bindMore);
   document.querySelectorAll('[data-goicuoc]').forEach(renderGoiCuoc);
-  document.querySelectorAll('.demo-switch').forEach(w=>w.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
-    w.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const el=w.nextElementSibling;el.dataset.nuoc=c.dataset.n;el.dataset.ten=c.dataset.t;el._st=null;renderGoiCuoc(el);})));
   /* blog tabs theo nước */
   document.querySelectorAll('[data-blogtabs]').forEach(w=>{
     w.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
