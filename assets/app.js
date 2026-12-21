@@ -199,7 +199,7 @@ function renderGoiCuoc(el){
   const loais=[...new Set(list.map(g=>g.loai))];
   const st=el._st||(el._st={loai:'all',sort:'gia'});
   const rows=list.filter(g=>st.loai==='all'||g.loai===st.loai).sort((a,b)=>(b.loai==='rieng')-(a.loai==='rieng')||(st.sort==='han'?a.han-b.han||a.gia-b.gia:a.gia-b.gia));
-  el.innerHTML=`<div class="gt-head"><b>Gói cước roaming dùng được tại ${ten}</b><span>${list.length} gói đang bán</span></div>
+  el.innerHTML=`<div class="gt-head"><b>Gói cước roaming dùng được tại ${ten}</b><span>${list.length} gói cước phù hợp</span></div>
    <div class="gt-tools"><div class="gt-chips"><button type="button" class="chip${st.loai==='all'?' on':''}" data-l="all">Tất cả</button>${loais.map(l=>`<button type="button" class="chip${st.loai===l?' on':''}" data-l="${l}">${LOAI_GOI[l]||l}</button>`).join('')}</div>
     <label class="gt-sort">Sắp xếp <select><option value="gia"${st.sort==='gia'?' selected':''}>Giá thấp → cao</option><option value="han"${st.sort==='han'?' selected':''}>Thời hạn ngắn → dài</option></select></label></div>
    <div class="gt-scroll"><table class="t gt"><thead><tr><th>Tên gói</th><th>Cú pháp đăng ký</th><th>Giá (đ)</th><th>Dung lượng</th><th>Thời hạn</th><th>Phạm vi sử dụng</th><th></th></tr></thead><tbody>
