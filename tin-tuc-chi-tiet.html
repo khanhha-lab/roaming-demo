@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo 5b – Bài viết tin tức roaming</title><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="assets/style.css?v=21122j"></head>
+<link rel="stylesheet" href="assets/style.css?v=21122l"></head>
 <body data-page="tin-tuc-chi-tiet" data-nav="news">
 <div id="hd"></div>
 
@@ -13,31 +13,107 @@
   <div class="author pinned"><div class="av">VT</div><div><b>Ban biên tập Viettel Telecom</b> · Kiểm duyệt nội dung: [Tên / chức danh]<br>Đăng [ngày gốc] · <b>Cập nhật [ngày sửa gần nhất]</b> · 8 phút đọc</div></div>
   <div class="ph" style="min-height:300px;border-radius:18px"><span>Ảnh đại diện bài – giữ ảnh bài hiện tại</span></div>
 
-  <nav class="toc pinned"><b>Mục lục <span class="pin" data-id="TT-07"></span></b>
-   <ol><li><a href="#h1">Sim du lịch Trung Quốc là gì?</a></li><li><a href="#h2">Mua sim du lịch Trung Quốc ở đâu?</a></li><li><a href="#h3">Roaming Viettel – không cần đổi SIM</a></li><li><a href="#goi">Các gói cước roaming dùng được tại Trung Quốc</a></li><li><a href="#h4">Kinh nghiệm dùng mạng tại Trung Quốc</a></li></ol></nav>
+  <nav class="toc pinned"><b>Mục lục <span class="pin" data-id="TT-07"></span></b><ol id="tocList"></ol></nav>
 
-  <h2 id="h1">Sim du lịch Trung Quốc là gì?</h2>
-  <p class="lorem">Nội dung bài giữ nguyên bài hiện có trên vietteltelecom.vn/tin-tuc/chi-tiet/… (bài cũ 301 cuốn chiếu về URL mới /vx/roaming/tin-tuc/&lt;slug&gt; theo hướng đã chốt).</p>
-  <h2 id="h2">Mua sim du lịch Trung Quốc ở đâu?</h2>
-  <p class="lorem">Đoạn nội dung bài viết…</p>
+  <div class="cms-check pinned" id="cmsCheck" data-nh="Chỉ có trong demo, không dựng lên web">
+   <div class="cc-head"><b>Checklist tính năng trình soạn thảo CMS</b><span class="pin" data-id="TT-12"></span><button type="button" class="btn btn-red cc-edit" id="cmsToggle">✎ Thử soạn như trên CMS</button></div>
+   <p class="cc-sub">Bài bên dưới hiển thị đúng như khi đăng, mỗi định dạng đều có trong bài. Bấm từng mục để nhảy tới chỗ dùng định dạng đó.</p>
+   <ol class="cc-list">
+    <li><button type="button" data-go="media">Thêm video, hình ảnh – sửa ảnh trực tiếp trong bài</button></li>
+    <li><button type="button" data-go="heading">Định dạng heading (H2, H3, H4)</button></li>
+    <li><button type="button" data-go="font">Phông chữ, kích thước chữ</button></li>
+    <li><button type="button" data-go="biu">In đậm, in nghiêng, gạch chân</button></li>
+    <li><button type="button" data-go="quote">Trích dẫn</button></li>
+    <li><button type="button" data-go="list">Danh sách UL / OL (gạch đầu dòng, đánh số)</button></li>
+    <li><button type="button" data-go="align">Căn lề trái, phải, giữa, hai bên</button></li>
+    <li><button type="button" data-go="color">Màu chữ, màu nền</button></li>
+    <li><button type="button" data-go="link">Thêm, xóa đường dẫn</button></li>
+    <li><button type="button" data-go="table">Kẻ bảng, chỉnh sửa bảng</button></li>
+    <li><button type="button" data-go="clear">Xóa định dạng</button></li>
+    <li><button type="button" data-go="newtab">Mở link trên tab mới</button></li>
+   </ol>
+  </div>
 
-  <div class="inline-pack pinned"><img class="flag" src="https://flagcdn.com/w80/cn.png" alt="Cờ Trung Quốc"><div><b style="font-size:17px">Không muốn đổi SIM? Dùng roaming Trung Quốc</b><div style="color:var(--mute);font-size:14.5px">DRU1 · 50.000đ/ngày · data không giới hạn (1GB tốc độ cao) · giữ nguyên số</div></div><a class="btn btn-red" style="margin-left:auto" href="san-pham.html">Xem gói</a><span class="pin" data-id="TT-08"></span></div>
+  <div class="cms-bar" id="cmsBar" hidden>
+   <select data-cmd="formatBlock" title="Định dạng đoạn"><option value="P">Đoạn văn</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option><option value="H4">Heading 4</option></select>
+   <select data-cmd="fontName" title="Phông chữ"><option value="">Phông chữ</option><option value="Be Vietnam Pro">Be Vietnam Pro</option><option value="FS PFBeauSansPro">FS PFBeauSansPro (thương hiệu)</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option></select>
+   <select data-cmd="size" title="Cỡ chữ"><option value="">Cỡ chữ</option><option>14px</option><option>16px</option><option>18px</option><option>22px</option><option>28px</option></select>
+   <span class="sep"></span>
+   <button type="button" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button><button type="button" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button><button type="button" data-cmd="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+   <label class="clr" title="Màu chữ">A<input type="color" data-cmd="foreColor" value="#E7000B"></label><label class="clr bg" title="Màu nền">▮<input type="color" data-cmd="hiliteColor" value="#FFF3B0"></label>
+   <span class="sep"></span>
+   <button type="button" data-cmd="quote" title="Trích dẫn">❝</button><button type="button" data-cmd="insertUnorderedList" title="Gạch đầu dòng">• ≡</button><button type="button" data-cmd="insertOrderedList" title="Đánh số">1. ≡</button>
+   <span class="sep"></span>
+   <button type="button" data-cmd="justifyLeft" title="Căn trái">⇤</button><button type="button" data-cmd="justifyCenter" title="Căn giữa">↔</button><button type="button" data-cmd="justifyRight" title="Căn phải">⇥</button><button type="button" data-cmd="justifyFull" title="Căn đều hai bên">☰</button>
+   <span class="sep"></span>
+   <button type="button" data-cmd="link" title="Thêm đường dẫn">🔗</button><button type="button" data-cmd="unlink" title="Xóa đường dẫn">⛓̸</button>
+   <button type="button" data-cmd="image" title="Thêm ảnh">🖼</button><button type="button" data-cmd="video" title="Thêm video">▶</button><button type="button" data-cmd="table" title="Chèn bảng 3×3">▦</button>
+   <span class="tbl-tools"><button type="button" data-cmd="rowAdd" title="Thêm hàng">+hàng</button><button type="button" data-cmd="colAdd" title="Thêm cột">+cột</button><button type="button" data-cmd="rowDel" title="Xóa hàng">−hàng</button><button type="button" data-cmd="colDel" title="Xóa cột">−cột</button></span>
+   <span class="sep"></span>
+   <button type="button" data-cmd="removeFormat" title="Xóa định dạng">T̸ Xóa định dạng</button>
+   <button type="button" data-cmd="html" title="Xem mã HTML sẽ lưu">&lt;/&gt;</button><button type="button" data-cmd="reset" title="Khôi phục bài mẫu">↺</button>
+   <div class="cms-pop" id="cmsPop" hidden><label id="popLab"></label><input id="popIn"><label class="chk" id="popChkW"><input type="checkbox" id="popChk" checked> Mở trên tab mới</label><button type="button" class="btn btn-red" id="popOk">OK</button><button type="button" class="btn btn-line" id="popNo">Hủy</button></div>
+  </div>
+  <div class="img-bar" id="imgBar" hidden><b>Ảnh:</b><button type="button" data-w="33%">Nhỏ</button><button type="button" data-w="60%">Vừa</button><button type="button" data-w="100%">Toàn khung</button><span class="sep"></span><button type="button" data-a="left">Trái</button><button type="button" data-a="center">Giữa</button><button type="button" data-a="right">Phải</button><span class="sep"></span><button type="button" data-x="alt">Sửa alt</button><button type="button" data-x="src">Thay ảnh</button><button type="button" data-x="del">Xóa</button></div>
 
-  <h2 id="h3">Roaming Viettel – không cần đổi SIM</h2>
-  <p class="lorem">Đoạn nội dung bài viết…</p>
-  <h2 id="goi">Các gói cước roaming dùng được tại Trung Quốc</h2>
-  <p class="lorem">Bảng dưới đây liệt kê các gói roaming Viettel hiện có thể dùng tại Trung Quốc, xếp theo giá.</p>
-  <div class="goi-tbl pinned" data-goicuoc data-nuoc="trung-quoc" data-ten="Trung Quốc"></div><span class="pin" data-id="TT-11"></span>
+  <div class="art-body" id="artBody">
+   <p data-cms="biu font">Trung Quốc là điểm đến được khách Việt chọn nhiều nhất mỗi năm, nhưng cũng là nơi <b>dễ "mất mạng"</b> nhất nếu không chuẩn bị trước. Bài viết tóm tắt <i>mọi thứ cần biết</i> về SIM du lịch Trung Quốc và cách <u>giữ nguyên số Viettel</u> khi sang đó.</p>
 
-  <h2 id="h4">Kinh nghiệm dùng mạng tại Trung Quốc</h2>
-  <p class="lorem">Đoạn nội dung bài viết…</p>
+   <h2>Sim du lịch Trung Quốc là gì?</h2>
+   <p data-cms="align" style="text-align:justify">SIM du lịch là SIM của nhà mạng Trung Quốc bán cho khách nước ngoài, dùng trong một thời gian ngắn (thường 7–30 ngày) với một lượng data cố định. Đoạn văn này được <b>căn đều hai bên</b> để minh họa tính năng căn lề – hai mép trái và phải thẳng hàng như trên báo in.</p>
+   <h3 data-cms="heading">Ưu và nhược điểm của SIM du lịch</h3>
+   <ul data-cms="list">
+    <li><b>Ưu điểm:</b> giá data thường rẻ khi ở lâu.</li>
+    <li><b>Nhược điểm:</b>
+     <ul><li>Mất số Việt Nam trong thời gian dùng, không nhận được OTP ngân hàng.</li><li>Phải xuất trình hộ chiếu khi mua.</li></ul>
+    </li>
+    <li>Cần que chọc SIM và giữ lại SIM Viettel cẩn thận.</li>
+   </ul>
+   <h4 data-cms="heading">Ai nên dùng SIM du lịch?</h4>
+   <p>Người ở Trung Quốc trên 1 tháng và không cần nhận cuộc gọi, tin nhắn từ số Việt Nam.</p>
+
+   <figure class="fig fig-center" data-cms="media" style="width:60%"><img src="assets/img/tu-cam-thanh-roaming-trung-quoc.jpg" alt="Tử Cấm Thành Bắc Kinh – Roaming Trung Quốc Viettel"><figcaption>Tử Cấm Thành, Bắc Kinh – ảnh chèn giữa bài, chú thích sửa trực tiếp</figcaption></figure>
+
+   <h2>Mua sim du lịch Trung Quốc ở đâu?</h2>
+   <figure class="fig fig-right" data-cms="media" style="width:25%"><img src="assets/img/buoc-1-mo-cai-dat-android.png" alt="Bước 1: Mở Cài đặt trên điện thoại Android"><figcaption>Ảnh căn phải, chữ chạy quanh</figcaption></figure>
+   <p>Có 3 nơi thường bán SIM du lịch: quầy ở sân bay, cửa hàng nhà mạng trong thành phố và các trang bán hàng online trước chuyến đi. Giá và gói khác nhau tùy nơi – <span data-cms="color" style="color:#E7000B">luôn hỏi rõ dung lượng tốc độ cao trước khi mua</span>, và <span style="background-color:#FFF3B0">giữ lại hóa đơn</span> để được hỗ trợ khi SIM lỗi.</p>
+   <ol data-cms="list">
+    <li>Sân bay: tiện nhưng giá thường cao hơn.</li>
+    <li>Cửa hàng nhà mạng: cần hộ chiếu, có thể phải chờ.</li>
+    <li>Mua online trước: nhận SIM ở Việt Nam, kích hoạt khi tới nơi.</li>
+   </ol>
+   <p data-cms="link">Muốn khỏi mua SIM, xem ngay <a href="san-pham.html">gói roaming Trung Quốc</a> (đường dẫn nội bộ, mở trong tab hiện tại) hoặc tra cứu trên <a href="https://vietteltelecom.vn/" target="_blank" rel="noopener" data-cms="newtab">trang chủ Viettel Telecom ↗</a> (đường dẫn ra ngoài, mở trên tab mới).</p>
+
+   <div class="inline-pack pinned" contenteditable="false"><img class="flag" src="https://flagcdn.com/w80/cn.png" alt="Cờ Trung Quốc"><div><b style="font-size:17px">Không muốn đổi SIM? Dùng roaming Trung Quốc</b><div style="color:var(--mute);font-size:14.5px">DRU1 · 50.000đ/ngày · data không giới hạn (1GB tốc độ cao) · giữ nguyên số</div></div><a class="btn btn-red" style="margin-left:auto" href="san-pham.html">Xem gói</a><span class="pin" data-id="TT-08"></span></div>
+
+   <h2>Roaming Viettel – không cần đổi SIM</h2>
+   <blockquote data-cms="quote"><p>"Chỉ cần đăng ký gói trước khi bay, xuống máy bay bật data là dùng được ngay, vẫn nhận OTP ngân hàng như ở nhà."</p><cite>— Tổng đài viên CSKH Viettel Roaming</cite></blockquote>
+   <p data-cms="align" style="text-align:center"><b>Đoạn căn giữa:</b> dùng cho câu nhấn mạnh hoặc chú thích ngắn.</p>
+   <p data-cms="font"><span style="font-size:22px;font-weight:600">Cỡ chữ 22px</span> cho câu cần nổi bật, còn phông chữ nội dung dùng đúng phông thương hiệu của trang – trình soạn thảo chỉ nên cho chọn trong danh sách phông đã duyệt.</p>
+   <p data-cms="clear" class="cms-clear-demo">Đoạn này đã bấm <b>Xóa định dạng</b>: chữ dán từ Word/Google Docs bị kèm phông, cỡ, màu lạ được trả về chữ thường của trang (xem nút T̸ trên thanh công cụ khi bật chế độ soạn).</p>
+
+   <h2 id="goi">Các gói cước roaming dùng được tại Trung Quốc</h2>
+   <p>Bảng dưới đây liệt kê các gói roaming Viettel hiện có thể dùng tại Trung Quốc, xếp theo giá.</p>
+   <div class="goi-tbl pinned" data-goicuoc data-nuoc="trung-quoc" data-ten="Trung Quốc" contenteditable="false"></div><span class="pin" data-id="TT-11"></span>
+
+   <h2>Kinh nghiệm dùng mạng tại Trung Quốc</h2>
+   <p data-cms="table">Bảng kẻ tay trong bài (khác với bảng gói cước tự sinh ở trên) – sửa ô, thêm/xóa hàng, cột trực tiếp:</p>
+   <div class="tbl"><table class="t art-t">
+    <tr><th>Việc cần làm</th><th>Trước chuyến đi</th><th>Khi tới nơi</th></tr>
+    <tr><td>Data</td><td>Đăng ký gói roaming</td><td>Bật Chuyển vùng dữ liệu</td></tr>
+    <tr><td>Bản đồ</td><td>Tải bản đồ offline</td><td>Dùng bản đồ đã tải</td></tr>
+    <tr><td>Hỗ trợ</td><td>Lưu số (+84) 982 198 198</td><td>Gọi khi gặp sự cố</td></tr>
+   </table></div>
+   <figure class="fig fig-center vid" data-cms="media" contenteditable="false" style="width:100%"><video controls preload="metadata" playsinline src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video><figcaption contenteditable="true">Video minh họa (CC0) – khi đăng thật thay bằng video hướng dẫn bật data roaming của Viettel (YouTube hoặc file mp4)</figcaption></figure>
+   <p data-cms="align" style="text-align:right"><i>Đoạn căn phải – VD ghi nguồn: Ban biên tập Viettel Telecom</i></p>
+  </div>
 
   <div class="sup p pinned" style="margin-top:30px"><div class="hx" style="margin-bottom:6px" data-nh="CTA cuối bài: div">Sắp đi Trung Quốc?</div><span class="pin" data-id="TT-09"></span><p style="margin:0 0 14px">Đăng ký gói roaming trước khi bay, bật data ngay khi hạ cánh.</p><a class="btn btn-red" href="san-pham.html">ĐĂNG KÝ ROAMING TRUNG QUỐC</a></div>
  </article>
  <aside>
   <div class="box" style="position:sticky;top:100px"><div class="hx" data-nh="Cột phải: div">Gói cho điểm đến này</div>
    <a class="cc" style="background:#fff" href="san-pham.html"><img class="flag" src="https://flagcdn.com/w80/cn.png" alt=""><div><b>Trung Quốc</b><div class="pr">Từ <strong>50.000đ</strong>/ngày</div></div></a>
-   <div class="hx" style="margin-top:18px" data-nh="Cột phải: div">Trong bài này</div><ol style="padding-left:18px;margin:0;font-size:14.5px"><li>Sim du lịch Trung Quốc là gì?</li><li>Mua ở đâu?</li><li>Roaming Viettel</li><li>Các gói cước</li><li>Kinh nghiệm</li></ol>
+   <div class="hx" style="margin-top:18px" data-nh="Cột phải: div">Trong bài này</div><ol id="tocSide" style="padding-left:18px;margin:0;font-size:14.5px"></ol>
   </div>
  </aside>
 </div></section>
@@ -48,6 +124,7 @@
 </div></section>
 
 <div id="ft"></div>
-<script src="assets/goi-cuoc.js?v=21122j"></script>
-<script src="assets/app.js?v=21122j"></script>
+<script src="assets/goi-cuoc.js?v=21122l"></script>
+<script src="assets/app.js?v=21122l"></script>
+<script src="assets/cms.js?v=21122l"></script>
 </body></html>
