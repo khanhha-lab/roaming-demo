@@ -119,6 +119,7 @@ const NOTES = {
   'TT-06':'Bài viết: breadcrumb + H1 + tác giả + ngày cập nhật (E-E-A-T) + schema Article.',
   'TT-07':'Mục lục tự sinh từ H2.',
   'TT-08':'Hộp gói cước chèn giữa bài, tự đổi theo nước của bài (bài Trung Quốc → gói Trung Quốc).',
+  'TT-11':'Bảng gói cước TỰ SINH bằng code, không gõ tay trong bài: bài chỉ chứa 1 mã nhúng (VD [bang-goi-roaming nuoc="trung-quoc"]), hệ thống lấy gói đang bán từ bảng giá gói cước (1 nguồn duy nhất – demo: assets/goi-cuoc.js) → lọc gói dùng được tại nước của bài → xếp gói riêng của nước lên đầu, rồi theo giá. Đổi giá / thêm gói / ngừng gói ở nguồn → mọi bài tự cập nhật, ngày cập nhật dưới bảng tự đổi. Bản thật phải render phía máy chủ (bảng có sẵn trong HTML) để Google đọc được. Nút Đăng ký mở sẵn tin nhắn "<mã> gửi 191" trên điện thoại.',
   'TT-09':'Bài liên quan cùng nước/chủ đề + CTA cuối bài.',
 };
 
@@ -190,6 +191,25 @@ function bindFaq(sec){
 function bindMore(sec){const b=sec.querySelector('.pb-more button');
   b.addEventListener('click',()=>{const o=sec.classList.toggle('open');b.textContent=o?'Thu gọn ▴':'Xem thêm ▾';if(!o)sec.scrollIntoView({block:'start'});});}
 
+/* ---------- Bảng gói cước tự sinh từ window.GOI_CUOC ---------- */
+function renderGoiCuoc(el){
+  const src=window.GOI_CUOC;if(!src){el.innerHTML='<p class="hint">Chưa tải được bảng giá gói cước.</p>';return}
+  const nuoc=el.dataset.nuoc,ten=el.dataset.ten;
+  const list=src.goi.filter(g=>!g.ngung&&(g.nuoc==='*'||g.nuoc.includes(nuoc)));
+  const loais=[...new Set(list.map(g=>g.loai))];
+  const st=el._st||(el._st={loai:'all',sort:'gia'});
+  const rows=list.filter(g=>st.loai==='all'||g.loai===st.loai).sort((a,b)=>(b.loai==='rieng')-(a.loai==='rieng')||(st.sort==='han'?a.han-b.han||a.gia-b.gia:a.gia-b.gia));
+  el.innerHTML=`<div class="gt-head"><b>Gói cước roaming dùng được tại ${ten}</b><span>${list.length} gói đang bán</span></div>
+   <div class="gt-tools"><div class="gt-chips"><button type="button" class="chip${st.loai==='all'?' on':''}" data-l="all">Tất cả</button>${loais.map(l=>`<button type="button" class="chip${st.loai===l?' on':''}" data-l="${l}">${LOAI_GOI[l]||l}</button>`).join('')}</div>
+    <label class="gt-sort">Sắp xếp <select><option value="gia"${st.sort==='gia'?' selected':''}>Giá thấp → cao</option><option value="han"${st.sort==='han'?' selected':''}>Thời hạn ngắn → dài</option></select></label></div>
+   <div class="gt-scroll"><table class="t gt"><thead><tr><th>Tên gói</th><th>Cú pháp đăng ký</th><th>Giá (đ)</th><th>Dung lượng</th><th>Thời hạn</th><th>Phạm vi sử dụng</th><th></th></tr></thead><tbody>
+   ${rows.map(g=>`<tr${g.loai==='rieng'?' class="me"':''}><td><a class="gt-ma" href="san-pham.html">${g.ma}</a>${g.loai==='rieng'?`<span class="tag">Riêng ${ten}</span>`:''}</td><td>${g.ma} gửi 191</td><td><b>${g.gia.toLocaleString('vi-VN')}</b></td><td>${g.data}</td><td>${g.han} ngày</td><td>${g.phamVi}</td><td><a class="btn btn-red gt-btn" href="sms:191?&body=${g.ma}">Đăng ký</a></td></tr>`).join('')}
+   </tbody></table></div>
+   <p class="gt-note">*Bảng tự cập nhật theo bảng giá gói cước Viettel · cập nhật ${src.capNhat}. Giá cước có thể thay đổi theo thời điểm thực tế, vui lòng kiểm tra lại trước khi đăng ký.</p>`;
+  el.querySelectorAll('.gt-chips .chip').forEach(c=>c.onclick=()=>{st.loai=c.dataset.l;renderGoiCuoc(el)});
+  el.querySelector('select').onchange=e=>{st.sort=e.target.value;renderGoiCuoc(el)};
+}
+
 /* ---------- Lớp ghi chú heading: nhãn H1/H2/H3 + dàn heading của trang ---------- */
 function headingLayer(){
   const skip=el=>el.closest('.demo-bar,.sugg,.hd,.state');
@@ -233,6 +253,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.search').forEach(bindSearch);
   document.querySelectorAll('[data-faq]').forEach(bindFaq);
   document.querySelectorAll('[data-more]').forEach(bindMore);
+  document.querySelectorAll('[data-goicuoc]').forEach(renderGoiCuoc);
+  document.querySelectorAll('.demo-switch').forEach(w=>w.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    w.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const el=w.nextElementSibling;el.dataset.nuoc=c.dataset.n;el.dataset.ten=c.dataset.t;el._st=null;renderGoiCuoc(el);})));
   /* blog tabs theo nước */
   document.querySelectorAll('[data-blogtabs]').forEach(w=>{
     w.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
