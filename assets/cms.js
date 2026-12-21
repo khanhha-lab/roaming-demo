@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   /* Checklist: bấm mục → nhảy tới chỗ dùng định dạng + nháy sáng */
   document.querySelectorAll('.cc-list [data-go]').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.go==='htmlpost'){if(!editing)setEdit(true);if(!document.getElementById('htmlOut'))run.html();document.getElementById('htmlOut').scrollIntoView({behavior:'smooth',block:'center'});return}
     const els=[...body.querySelectorAll('[data-cms]')].filter(e=>e.dataset.cms.split(' ').includes(b.dataset.go));
     if(!els.length)return;els[0].scrollIntoView({behavior:'smooth',block:'center'});
     els.forEach(e=>{e.classList.remove('cms-flash');void e.offsetWidth;e.classList.add('cms-flash')});
@@ -50,6 +51,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   const cellAt=()=>{const n=getSelection().anchorNode;const el=n&&(n.nodeType===1?n:n.parentElement);return el&&body.contains(el)?el.closest('td,th'):null};
   const insertHTML=h=>document.execCommand('insertHTML',false,h);
 
+  /* Lọc HTML trước khi đăng: bỏ script/style, thuộc tính on*, link javascript:, iframe không phải YouTube; đổi mã nhúng bảng gói thành khối tự sinh */
+  function sanitize(src){let removed=0;const t=document.createElement('template');
+    t.innerHTML=src.replace(/\[bang-goi-roaming nuoc="([a-z0-9-]+)"\]/g,(m,n)=>`<div class="goi-tbl" data-goicuoc data-nuoc="${n}" data-ten="${(COUNTRIES.find(c=>c.s===n)||{n:n}).n}"></div>`);
+    t.content.querySelectorAll('script,style,object,embed,form,input,button').forEach(x=>{x.remove();removed++});
+    t.content.querySelectorAll('iframe').forEach(x=>{if(!/^https:\/\/(www\.)?youtube(-nocookie)?\.com\/embed\//.test(x.getAttribute('src')||'')){x.remove();removed++}});
+    t.content.querySelectorAll('*').forEach(el=>[...el.attributes].forEach(at=>{if(/^on/i.test(at.name)||(/^(href|src)$/i.test(at.name)&&/^\s*javascript:/i.test(at.value))){el.removeAttribute(at.name);removed++}}));
+    t.content.querySelectorAll('a[href^="http"]').forEach(a=>{if(a.target==='_blank')a.rel='noopener'});
+    const d=document.createElement('div');d.appendChild(t.content);return{html:d.innerHTML,removed};}
+
   const run={
     bold:()=>document.execCommand('bold'),italic:()=>document.execCommand('italic'),underline:()=>document.execCommand('underline'),
     insertUnorderedList:()=>document.execCommand('insertUnorderedList'),insertOrderedList:()=>document.execCommand('insertOrderedList'),
@@ -73,10 +83,14 @@ document.addEventListener('DOMContentLoaded',()=>{
       const s=getSelection();if(s.rangeCount){const blk=(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement).closest('p,li,h2,h3,h4,blockquote');
         if(blk){blk.removeAttribute('style');blk.querySelectorAll('[style]').forEach(x=>x.removeAttribute('style'));if(blk.matches('h2,h3,h4,blockquote'))document.execCommand('formatBlock',false,'P')}}},
     html:()=>{let w=document.getElementById('htmlOut');if(w){w.remove();return}
-      const c=clean(body);c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));c.querySelectorAll('[data-cms]').forEach(x=>x.removeAttribute('data-cms'));c.querySelectorAll('.cms-flash').forEach(x=>x.classList.remove('cms-flash'));
-      c.querySelectorAll('.goi-tbl').forEach(x=>{x.innerHTML='';x.outerHTML;});
-      w=document.createElement('div');w.id='htmlOut';w.className='html-out';w.innerHTML='<b>Mã HTML sẽ lưu vào CMS (bảng gói cước chỉ lưu mã nhúng, nội dung tự sinh khi hiển thị):</b><textarea readonly></textarea>';
-      w.querySelector('textarea').value=c.innerHTML.replace(/<div class="goi-tbl[^"]*"[^>]*><\/div>/,'[bang-goi-roaming nuoc="trung-quoc"]').replace(/\n\s*\n/g,'\n').trim();bar.after(w)},
+      const c=clean(body);c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));c.querySelectorAll('[data-cms]').forEach(x=>x.removeAttribute('data-cms'));c.querySelectorAll('.cms-flash,.img-on').forEach(x=>x.classList.remove('cms-flash','img-on'));
+      c.querySelectorAll('.goi-tbl').forEach(x=>{x.replaceWith(document.createTextNode(`[bang-goi-roaming nuoc="${x.dataset.nuoc}"]`))});
+      w=document.createElement('div');w.id='htmlOut';w.className='html-out';
+      w.innerHTML='<b>Soạn / đăng bằng HTML</b> – sửa mã hoặc dán HTML có sẵn (VD từ file HTML khuôn bài) rồi bấm Áp dụng. Bảng gói cước giữ dạng mã nhúng, tự sinh khi hiển thị.<textarea spellcheck="false"></textarea><div class="ho-act"><button type="button" class="btn btn-red" data-h="apply">Áp dụng HTML vào bài</button><button type="button" class="btn btn-line" data-h="close">Đóng</button><span class="ho-msg"></span></div>';
+      const ta=w.querySelector('textarea');ta.value=c.innerHTML.replace(/\n\s*\n/g,'\n').trim();bar.after(w);
+      w.querySelector('[data-h="close"]').onclick=()=>w.remove();
+      w.querySelector('[data-h="apply"]').onclick=()=>{const n=sanitize(ta.value);body.innerHTML=n.html;lockWidgets();document.querySelectorAll('[data-goicuoc]').forEach(renderGoiCuoc);buildToc();
+        w.querySelector('.ho-msg').textContent='✓ Đã áp dụng'+(n.removed?` – đã gỡ ${n.removed} đoạn mã không an toàn (script, onclick, iframe lạ…)`:'');};},
     reset:()=>{body.innerHTML=original;lockWidgets();document.querySelectorAll('[data-goicuoc]').forEach(renderGoiCuoc);imgBar.hidden=true;buildToc()},
   };
   bar.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
